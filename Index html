@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rate My 2026 | GIKARO BRIGHT</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #080b14;
+  color: white;
+  padding: 20px;
+}
+
+.container {
+  max-width: 600px;
+  margin: 25px auto;
+  background: #111827;
+  padding: 25px;
+  border-radius: 20px;
+  border: 1px solid #d4af37;
+}
+
+.header {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.header h1 {
+  color: #f5ca55;
+  font-size: 32px;
+}
+
+.header p {
+  color: #b9c0ce;
+  margin-top: 12px;
+  line-height: 1.6;
+}
+
+.year {
+  color: #f5ca55;
+  font-size: 48px;
+  font-weight: bold;
+  text-align: center;
+  margin: 15px;
+}
+
+.question {
+  margin: 22px 0;
+}
+
+.question label {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: bold;
+}
+
+select, textarea, input {
+  width: 100%;
+  padding: 13px;
+  border-radius: 9px;
+  border: 1px solid #38445b;
+  background: #202b3d;
+  color: white;
+  font-size: 16px;
+}
+
+textarea {
+  height: 100px;
+  resize: vertical;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(90deg,#d4af37,#ffe18a);
+  color: #101010;
+  border: none;
+  border-radius: 10px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+button:hover {
+  opacity: .85;
+}
+
+.result {
+  display: none;
+  text-align: center;
+  margin-top: 25px;
+  padding: 20px;
+  background: #1d293b;
+  border-radius: 12px;
+}
+
+.result h2 {
+  color: #f5ca55;
+}
+
+.footer {
+  text-align: center;
+  color: #8993a5;
+  margin-top: 25px;
+  font-size: 13px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+<h1>RATE MY 2026</h1>
+<p>As we approach 2027, I want to hear your honest opinion about me.</p>
+</div>
+
+<div class="year">2026 → 2027</div>
+
+<p style="text-align:center;color:#d4af37;">
+GIKARO BRIGHT
+</p>
+
+<form id="ratingForm">
+
+<div class="question">
+<label>1. How was my behaviour in 2026?</label>
+<select required>
+<option value="">Choose rating</option>
+<option>1 - Very Poor</option>
+<option>2 - Poor</option>
+<option>3 - Below Average</option>
+<option>4 - Fair</option>
+<option>5 - Average</option>
+<option>6 - Good</option>
+<option>7 - Very Good</option>
+<option>8 - Excellent</option>
+<option>9 - Outstanding</option>
+<option>10 - Perfect</option>
+</select>
+</div>
+
+<div class="question">
+<label>2. How respectful was I?</label>
+<select required>
+<option value="">Choose rating</option>
+<option>1 - Not respectful</option>
+<option>2 - Poor</option>
+<option>3 - Below Average</option>
+<option>4 - Fair</option>
+<option>5 - Average</option>
+<option>6 - Good</option>
+<option>7 - Very Good</option>
+<option>8 - Excellent</option>
+<option>9 - Outstanding</option>
+<option>10 - Extremely respectful</option>
+</select>
+</div>
+
+<div class="question">
+<label>3. How good was I as a friend?</label>
+<select required>
+<option value="">Choose rating</option>
+<option>1 - Very Poor</option>
+<option>2 - Poor</option>
+<option>3 - Below Average</option>
+<option>4 - Fair</option>
+<option>5 - Average</option>
+<option>6 - Good</option>
+<option>7 - Very Good</option>
+<option>8 - Excellent</option>
+<option>9 - Outstanding</option>
+<option>10 - Best friend</option>
+</select>
+</div>
+
+<div class="question">
+<label>4. How honest was I?</label>
+<select required>
+<option value="">Choose rating</option>
+<option>1 - Very Poor</option>
+<option>2 - Poor</option>
+<option>3 - Below Average</option>
+<option>4 - Fair</option>
+<option>5 - Average</option>
+<option>6 - Good</option>
+<option>7 - Very Good</option>
+<option>8 - Excellent</option>
+<option>9 - Outstanding</option>
+<option>10 - Very Honest</option>
+</select>
+</div>
+
+<div class="question">
+<label>5. What should I improve in 2027?</label>
+<textarea id="improve" placeholder="Tell me honestly..."></textarea>
+</div>
+
+<div class="question">
+<label>6. Leave a message for me</label>
+<textarea id="message" placeholder="Your message here..."></textarea>
+</div>
+
+<button type="submit">SUBMIT MY REVIEW 🚀</button>
+
+</form>
+
+<div class="result" id="result">
+<h2>THANK YOU! 🎉</h2>
+<p>Your review has been recorded on this device.</p>
+<p>Thank you for being part of my 2026 journey!</p>
+</div>
+
+<div class="footer">
+<p>© 2026 GIKARO BRIGHT</p>
+<p>Goodbye 2026. Welcome 2027!</p>
+</div>
+
+</div>
+
+<script>
+document.getElementById("ratingForm")
+.addEventListener("submit", function(e) {
+
+e.preventDefault();
+
+const answers = [...this.querySelectorAll("select")]
+.map(s => s.value);
+
+const review = {
+ratings: answers,
+improve: document.getElementById("improve").value,
+message: document.getElementById("message").value,
+date: new Date().toISOString()
+};
+
+let reviews = JSON.parse(
+localStorage.getItem("brightReviews") || "[]"
+);
+
+reviews.push(review);
+
+localStorage.setItem(
+"brightReviews",
+JSON.stringify(reviews)
+);
+
+this.style.display = "none";
+
+document.getElementById("result").style.display = "block";
+
+});
+</script>
+
+</body>
+</html>
